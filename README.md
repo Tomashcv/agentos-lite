@@ -2,6 +2,52 @@
 
 AgentOS Lite provides local search and technical notes for Git worktrees. It uses Git and Python’s standard library with SQLite FTS5. Run commands from a worktree or any of its subdirectories. Successful search and memory commands print JSON.
 
+## Quick start
+
+### Option A — Ask your AI coding agent (recommended)
+
+Give your agent this prompt:
+
+> Install and configure AgentOS Lite from https://github.com/Tomashcv/agentos-lite following the Quick start instructions in its README. Ask for my approval before changing global agent instructions.
+
+Agent setup checklist:
+
+1. Confirm Linux and the prerequisites in [Install](#install). Choose a stable checkout location with the user; reuse an existing installation if appropriate.
+2. Review the installer, clone the repository if needed, and install the launcher following Option B. Do not overwrite an unrelated installation.
+3. Identify the agent's actual global instruction file. For Codex this is `$CODEX_HOME/AGENTS.md` (normally `~/.codex/AGENTS.md`). For other agents, verify their supported instruction mechanism rather than guessing.
+4. Show the proposed instruction changes and obtain explicit user approval before editing. Back up any existing file, preserve all existing rules, and add or update the single AgentOS Lite section below without duplicating it. If instructions conflict, ask the user.
+5. Verify `agentos --version` and `agentos --help`. In an authorized, trusted Git worktree, try a read-only search for a known symbol. Report the installation location, instruction changes and any blockers. Start a fresh agent session to load the updated instructions.
+
+### Option B — Manual installation
+
+Run these commands from a directory where you want to keep the checkout:
+
+```sh
+git clone https://github.com/Tomashcv/agentos-lite.git
+cd agentos-lite
+./install.sh
+export PATH="$HOME/.local/bin:$PATH"
+agentos --version
+```
+
+The PATH export applies to the current shell only. If needed, configure your shell's PATH separately with your approval. Keep the checkout in place.
+
+Add the following section to your agent's supported global instruction file (for Codex, see Option A). Back up existing instructions first and preserve them.
+
+```markdown
+## AgentOS Lite
+- Use `agentos recall` when resuming relevant previous technical work.
+- Use `agentos find` to locate unfamiliar code in the current trusted Git worktree.
+- Prefer direct file reads or exact search when the location or symbol is already known.
+- Verify search results and recalled notes against current source and tests.
+- Use `agentos remember` only for verified technical knowledge when authorized by the user.
+- Never put credentials, secrets or sensitive data in queries, notes or caches.
+- Use optional persistent caching only when authorized; it stores plaintext derived from source.
+- Skip AgentOS when it adds no value. Respect existing scope and security rules.
+```
+
+The installer does not edit agent instructions or shell startup files. AgentOS is a CLI, not an automatically invoked hook or background service. Instructions guide the agent but do not guarantee it will use the tool. Token savings have not yet been established through controlled benchmarks.
+
 ## Install
 
 Installation requires Linux, Python 3.11 or newer, Git 2.36 or newer, and FTS5 in Python’s SQLite build. The installer enforces Git 2.36 as the minimum. CI uses the Ubuntu runner’s Git, so the exact minimum is untested.
